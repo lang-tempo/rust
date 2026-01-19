@@ -1,0 +1,3 @@
+## 2025-05-15 - Redundant data cloning in command execution
+**Learning:** In the command execution module, cache hits were causing redundant clones of the entire captured stdout/stderr. By using `Arc<[u8]>` instead of `Vec<u8>` in `CommandOutput`, we can avoid copying large outputs when retrieving from the cache or when cloning the output object. Additionally, `fingerprint()` was being called redundantly on the failure path, which involves cloning all arguments and environment variables.
+**Action:** Use `Arc` for shared data in performance-critical structures that are frequently cloned. Avoid redundant calculations of complex objects like command fingerprints by passing them down the call stack.
